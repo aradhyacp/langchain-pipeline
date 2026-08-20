@@ -1,6 +1,7 @@
 import express from 'express'
 import "dotenv/config"
 import askRoute from './routes/ask.js';
+import classifyRouter from "./routes/classify.js"
 
 const app = express();
 app.use(express.json()); 
@@ -11,6 +12,8 @@ app.get('/health',(req,res)=>{
 })
 
 app.use("/api",askRoute)
+app.use("/api",classifyRouter)
+
 
 app.listen(PORT,()=>{
     console.log(`SERVER IS UP ON http://localhost:${PORT}`);

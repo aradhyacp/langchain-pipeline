@@ -1,4 +1,4 @@
-import askQuestion from "../services/langchain.services.js";
+import {askQuestion} from "../services/langchain.services.js";
 import { Router } from "express";
 const askRoute = Router();
 
