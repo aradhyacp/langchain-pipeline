@@ -15,11 +15,23 @@ const classifySchema = z
 
 const urgencySchema = z.object({
   priority: z
-    .enum(["Low", "Medium", "High", "Crictical"])
+    .enum(["Low", "Medium", "High", "Critical"])
     .describe(
       "How urgent is the ticket is for the support team, anything related to the billing will be critical, technical would in medium to up, others will be low",
     ),
   reason: z.string().describe("Why this priority was assigned."),
+});
+
+const intentSchema = z.object({
+  primaryIntent: z
+    .string()
+    .describe("The single main thing the customer wants"),
+  secondaryIntent: z
+    .string()
+    .describe("A fallback thing they want, or 'None' if nothing else"),
+  customerSentiment: z
+    .enum(["Calm", "Confused", "Frustrated", "Angry"])
+    .describe("The emotional tone of the customer message"),
 });
 
 const responseSchema = z.object({
@@ -38,4 +50,4 @@ const responseSchema = z.object({
     .describe("The internal next step for the support team"),
 });
 
-export { classifySchema, urgencySchema, responseSchema };
+export { classifySchema, urgencySchema,intentSchema, responseSchema };
