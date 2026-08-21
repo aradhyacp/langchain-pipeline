@@ -51,13 +51,29 @@ const responseSchema = z.object({
 });
 
 const policySchema = z.object({
-    decision: z.enum(["AutoResolve","HumanReview","Reject"]).describe(""),
-    action: z.string().describe(""),
-    responseGuidance: z.string().describe(""),
-    requiresHumanReview: z.boolean().describe(""),
-    humanReviewReason: z.string().describe(""),
-    salHours: z.number().describe(""),
-    policyRefs: z.array(z.string()).describe("")
-})
+  decision: z
+    .enum(["AutoResolve", "HumanReview", "Reject"])
+    .describe("What the policy allows us to do"),
+  action: z
+    .string()
+    .describe(
+      "The single action the system is allowed to take, taken from the policy",
+    ),
+  responseGuidance: z
+    .string()
+    .describe("How the customer reply should be framed, according to the policy"),
+  requiresHumanReview: z
+    .boolean()
+    .describe("True when a person must act before the customer is answered"),
+  humanReviewReason: z
+    .string()
+    .describe("Why human review is needed, or 'Not required'"),
+  slaHours: z
+    .number()
+    .describe("Handling SLA in hours, taken from the policy SLA section"),
+  policyRefs: z
+    .array(z.string())
+    .describe("Rule IDs cited from the policy document, for example BIL-3.2"),
+});
 
 export { classifySchema, urgencySchema,intentSchema, responseSchema, policySchema };
