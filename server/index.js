@@ -3,6 +3,7 @@ import "dotenv/config"
 import askRoute from './routes/ask.js';
 import classifyRouter from "./routes/classify.js"
 import { urgencyRouter } from './routes/urgency.js';
+import { intentRouter } from './routes/intent.js';
 
 const app = express();
 app.use(express.json()); 
@@ -15,6 +16,7 @@ app.get('/health',(req,res)=>{
 app.use("/api",askRoute)
 app.use("/api",classifyRouter)
 app.use("/api",urgencyRouter)
+app.use("/api",intentRouter)
 
 
 app.listen(PORT,()=>{

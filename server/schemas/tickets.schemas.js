@@ -17,7 +17,7 @@ const urgencySchema = z.object({
   priority: z
     .enum(["Low", "Medium", "High", "Critical"])
     .describe(
-      "How urgent is the ticket is for the support team, anything related to the billing will be critical, technical would in medium to up, others will be low",
+      "How urgently a human must handle this ticket, judged by customer impact",
     ),
   reason: z.string().describe("Why this priority was assigned."),
 });
