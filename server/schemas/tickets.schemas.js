@@ -50,4 +50,14 @@ const responseSchema = z.object({
     .describe("The internal next step for the support team"),
 });
 
-export { classifySchema, urgencySchema,intentSchema, responseSchema };
+const policySchema = z.object({
+    decision: z.enum(["AutoResolve","HumanReview","Reject"]).describe(""),
+    action: z.string().describe(""),
+    responseGuidance: z.string().describe(""),
+    requiresHumanReview: z.boolean().describe(""),
+    humanReviewReason: z.string().describe(""),
+    salHours: z.number().describe(""),
+    policyRefs: z.array(z.string()).describe("")
+})
+
+export { classifySchema, urgencySchema,intentSchema, responseSchema, policySchema };
