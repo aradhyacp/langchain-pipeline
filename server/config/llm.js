@@ -1,7 +1,7 @@
 import { ChatOpenRouter } from "@langchain/openrouter";
 
 const model = new ChatOpenRouter({
-    model: "liquid/lfm-3-1.7b:free",
+    model: process.env.MODEL,
     temperature: 0.5
 })
 
