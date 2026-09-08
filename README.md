@@ -333,7 +333,7 @@ Suggested path:
 4. Read `LEVEL_UP_GUIDE.md` when you care about speed.
 5. Keep `CHEATSHEET.md` open while coding.
 
-`LANGCHAIN_BUILD_GUIDE.md`, `LEVEL_UP_GUIDE.md` and `basicprd.md` are the original working notes and are intentionally left untracked. The three docs above are the maintained learning path.
+`LANGCHAIN_BUILD_GUIDE.md`, `LEVEL_UP_GUIDE.md` and `basicprd.md` are the original working notes, kept for reference. The three docs above are the maintained learning path.
 
 ---
 
